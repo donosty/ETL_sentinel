@@ -1,0 +1,35 @@
+# --- Seguridad (CRÍTICO) ---
+.env
+.env.*
+**/.env
+secrets/
+
+# --- Python & UV ---
+# Nunca copies el entorno virtual local, Docker creará el suyo
+.venv/
+venv/
+env/
+
+# Archivos compilados y caché (generan conflictos entre SO)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Datos y Logs Locales ---
+# No queremos que la imagen "nazca" con logs viejos o datos de prueba
+logs/
+data/
+*.log
+*.csv
+
+# --- Git & IDEs ---
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+.DS_Store
