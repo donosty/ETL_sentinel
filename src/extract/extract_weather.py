@@ -49,7 +49,7 @@ def fetch_weather(city: dict) -> dict:
         logger.error(f"Fallo en la extraccion de {city['name']}: {e}")
         return None
     
-def proccess_to_df(raw_data_list: list) -> pd.DataFrame:
+def process_to_df(raw_data_list: list) -> pd.DataFrame:
     """Transforma la lista de respuestas JSON en un DataFrame consolidado"""
     processed_records = []
     
@@ -70,7 +70,7 @@ def proccess_to_df(raw_data_list: list) -> pd.DataFrame:
     return pd.DataFrame(processed_records)
 
 def create_csv(df: pd.DataFrame):
-    logger.info("Iniciando ciclo de Exraccion")
+    logger.info("Iniciando ciclo de Extracción")
     
     if not df.empty:
         output_path = "data/last_extract.csv"

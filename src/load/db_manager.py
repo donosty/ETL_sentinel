@@ -24,10 +24,10 @@ class DBManager:
         try:
             with self.engine.connect() as connection:
                 connection.execute(text("SELECT 1"))
-            logger.info("Conexion a PorsgreSQL establecida exitosamente")
+            logger.info("Conexión a PostgreSQL establecida exitosamente")
             return True
         except Exception as e:
-            logger.error(f"Error al conectar a la BS: {e}")
+            logger.error(f"Error al conectar a la BD: {e}")
             return False
         
     def save_to_staging(self, df, table_name):

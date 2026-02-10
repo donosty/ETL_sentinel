@@ -9,7 +9,7 @@ class WeatherTransformer:
         self.db = db_manager
         
     def update_dimensions(self):
-        """Aegura que las ciudades de staging existan en core.dim_location"""
+        """Asegura que las ciudades de staging existan en core.dim_location"""
         query = text("""
                         INSERT INTO core.dim_location (city_name)
                         SELECT DISTINCT city_name FROM staging.raw_weather
@@ -51,11 +51,11 @@ class WeatherTransformer:
                 index=False
             )
             
-            #Una vex procesado, se vacia staging para la siguiente carga
+            #Una vez procesado, se vacía staging para la siguiente carga
             with self.db.engine.begin() as conn:
                 conn.execute(text("TRUNCATE TABLE staging.raw_weather;"))
                 
             logger.info(f"Carga a core.fact_weather completada ({len(df_fact)} registros)")
             
         except Exception as e:
-            logger.error(f"Error en la transformacion/carga a Cire: {e}")
+            logger.error(f"Error en la transformación/carga a Core: {e}")
